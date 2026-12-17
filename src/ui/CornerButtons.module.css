@@ -1,0 +1,73 @@
+.corner {
+  z-index: 60;
+  top: max(12px, env(safe-area-inset-top));
+  min-height: 44px;
+  font: 500 15px/1 var(--font-ui);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+  touch-action: manipulation;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 22px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px 6px 14px;
+  text-decoration: none;
+  display: inline-flex;
+  position: fixed;
+}
+
+.corner svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.left {
+  left: max(12px, env(safe-area-inset-left));
+}
+
+.right {
+  right: max(12px, env(safe-area-inset-right));
+}
+
+@media (hover: hover) {
+  .corner:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.corner:active {
+  transform: scale(0.96);
+}
+
+@media (width<=420px) {
+  .corner {
+    padding: 6px 14px 6px 11px;
+    font-size: 14px;
+  }
+}
+
+@media (orientation: landscape) and (height<=499.98px) {
+  .corner {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+  .label {
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+  }
+}
+
+@media print {
+  .corner {
+    display: none;
+  }
+}

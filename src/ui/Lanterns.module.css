@@ -1,0 +1,113 @@
+.section {
+  gap: 10px;
+  display: grid;
+}
+
+.intro {
+  color: var(--ink-muted);
+  font-size: calc(14px * var(--text-scale, 1));
+}
+
+.form,
+.sent {
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  box-shadow: var(--glass-rim);
+  gap: 12px;
+  padding: 16px 16px 14px;
+  display: grid;
+}
+
+.counter {
+  color: var(--ink-muted);
+  font: 500 calc(12px * var(--text-scale, 1)) / 1.3 var(--font-mono);
+  justify-self: end;
+}
+
+.counter[data-over] {
+  color: var(--petal-light);
+}
+
+.check {
+  cursor: pointer;
+  min-height: 44px;
+  font-size: calc(14px * var(--text-scale, 1));
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cream-light);
+  margin: 0;
+}
+
+.check input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sentLine {
+  font: 600 calc(16px * var(--text-scale, 1)) / 1.35 var(--font-title);
+}
+
+.sentLine:focus {
+  outline: none;
+}
+
+.toggle {
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  -webkit-text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  padding: 6px 0;
+  font-weight: 600;
+}
+
+.toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.section .list {
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.section .list li + li {
+  margin-top: 0;
+}
+
+.list li {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: var(--glass-rim);
+  border-radius: 14px;
+  gap: 2px;
+  padding: 10px 14px;
+  display: grid;
+}
+
+.list li[data-waiting] {
+  opacity: 0.75;
+}
+
+.message {
+  font-size: calc(14.5px * var(--text-scale, 1));
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  color: var(--ink-muted);
+  font-size: calc(12.5px * var(--text-scale, 1));
+}

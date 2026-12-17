@@ -1,0 +1,418 @@
+.round {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  width: 44px;
+  height: 44px;
+  box-shadow: var(--glass-rim);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s ease;
+  touch-action: manipulation;
+  border: 0;
+  border-radius: 50%;
+  flex: none;
+  place-items: center;
+  display: grid;
+}
+
+@media (hover: hover) {
+  .round:hover {
+    background: color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+}
+
+.round:active {
+  transform: scale(0.94);
+}
+
+.cross {
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+
+.cross:before,
+.cross:after {
+  content: "";
+  background: currentColor;
+  border-radius: 1px;
+  width: 18px;
+  height: 2.2px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cross:after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.chevron {
+  border-top: 2.2px solid;
+  border-right: 2.2px solid;
+  width: 11px;
+  height: 11px;
+  transform: translate(-2px) rotate(45deg);
+}
+
+.chevron.left {
+  transform: translate(2px) rotate(-135deg);
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+}
+
+.grid {
+  --veil: color-mix(in srgb, var(--sky-indigo-dark) 86%, transparent);
+  z-index: 70;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--veil);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.3);
+  animation: fadeIn 0.24s var(--ease);
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .grid {
+    --veil: color-mix(in srgb, var(--sky-indigo-dark) 96%, transparent);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .grid {
+    --veil: color-mix(in srgb, var(--sky-indigo-dark) 97%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.grid:focus {
+  outline: none;
+}
+
+.gridInner {
+  max-width: 1240px;
+  padding: 0 max(28px, env(safe-area-inset-right, 0px))
+    calc(48px + env(safe-area-inset-bottom, 0px)) max(28px, env(safe-area-inset-left, 0px));
+  margin: 0 auto;
+}
+
+.gridHead {
+  z-index: 1;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) 0 18px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--sky-indigo-dark) 92%, transparent) 75%,
+    transparent
+  );
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  display: flex;
+  position: sticky;
+  top: 0;
+}
+
+.title {
+  font: 600 32px/1.1 var(--font-title);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.count {
+  font: 500 13px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin: 6px 0 0;
+}
+
+.wall {
+  --row: 220px;
+  --pad: 12px;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.wall:after {
+  content: "";
+  flex: 1000 1 0;
+}
+
+.cell {
+  flex: var(--ar) 1 calc(var(--ar) * var(--row) + var(--pad));
+  min-width: 0;
+}
+
+.frame {
+  width: 100%;
+  padding: calc(var(--pad) / 2);
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  box-shadow:
+    var(--glass-rim),
+    0 10px 24px rgb(var(--sky-indigo-dark-rgb) / 0.45);
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--ease),
+    background-color 0.2s ease;
+  touch-action: manipulation;
+  border: 0;
+  border-radius: 16px;
+  display: block;
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar);
+  object-fit: cover;
+  border-radius: 11px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .frame:hover {
+    background: color-mix(in srgb, var(--ink) 16%, transparent);
+    transform: translateY(-3px);
+  }
+}
+
+.frame:active {
+  transform: scale(0.98);
+}
+
+.cellCaption {
+  font: 400 13px/1.35 var(--font-body);
+  color: var(--ink-muted);
+  margin: 8px 4px 0;
+}
+
+[data-reduced].grid {
+  animation-duration: 0.12s;
+}
+
+[data-reduced] .frame {
+  transition: none;
+}
+
+[data-reduced] .frame:hover {
+  transform: none;
+}
+
+.lightbox {
+  z-index: 80;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--sky-indigo-dark) 96%, black);
+  animation: fadeIn 0.2s var(--ease);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  grid-template-rows: auto minmax(0, 1fr);
+  display: grid;
+  position: fixed;
+  inset: 0;
+}
+
+.lightbox:focus {
+  outline: none;
+}
+
+.bar {
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px 10px 24px;
+  display: flex;
+}
+
+.barText {
+  align-items: baseline;
+  gap: 16px;
+  min-width: 0;
+  display: flex;
+}
+
+.counter {
+  font: 500 14px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.hint {
+  font: 400 13px/1.2 var(--font-body);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin: 0;
+  overflow: hidden;
+}
+
+.stage {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  place-items: center;
+  padding: 4px 84px 28px;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+}
+
+.figure {
+  --cap: 0px;
+  translate: var(--dx, 0px) var(--dy, 0px);
+  transition: translate 0.26s var(--ease);
+  animation: zoomIn 0.26s var(--ease);
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+  display: grid;
+}
+
+.figure:has(figcaption) {
+  --cap: 52px;
+}
+
+.figure[data-step] {
+  animation-name: slideIn;
+}
+
+[data-dragging] .figure {
+  transition: none;
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--from) * 56px));
+  }
+}
+
+.photo {
+  width: min(100cqw, calc((100cqh - var(--cap)) * var(--ar)));
+  aspect-ratio: var(--ar);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--snow-light) 12%, transparent),
+    0 20px 50px #00000073;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.under,
+.full {
+  object-fit: cover;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.under {
+  filter: blur(6px);
+  transform: scale(1.04);
+}
+
+.full {
+  opacity: 0;
+  transition: opacity 0.26s;
+}
+
+.full[data-loaded] {
+  opacity: 1;
+}
+
+.caption {
+  max-width: min(60ch, 100cqw);
+  font: 400 15px/1.45 var(--font-body);
+  color: var(--ink-muted);
+  text-align: center;
+  margin: 0;
+}
+
+.side {
+  width: 52px;
+  height: 52px;
+  margin-top: -6px;
+  position: absolute;
+  top: 50%;
+}
+
+.prev {
+  left: 18px;
+}
+
+.next {
+  right: 18px;
+}
+
+[data-reduced] .figure {
+  transition: none;
+  animation: 0.16s fadeIn;
+}
+
+[data-reduced] .full {
+  transition-duration: 0.12s;
+}
+
+@media (width<=767px) {
+  .gridInner {
+    padding: 0 max(14px, env(safe-area-inset-right, 0px))
+      calc(32px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  }
+  .gridHead {
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 0 12px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .wall {
+    --row: 120px;
+    --pad: 8px;
+    gap: 10px;
+  }
+  .frame {
+    border-radius: 12px;
+  }
+  .frame img {
+    border-radius: 8px;
+  }
+  .bar {
+    padding: 10px 12px 8px 18px;
+  }
+  .stage {
+    padding: 4px 12px 84px;
+  }
+  .side {
+    width: 48px;
+    height: 48px;
+    margin-top: 0;
+    top: auto;
+    bottom: 20px;
+  }
+  .prev {
+    left: calc(50% - 64px);
+  }
+  .next {
+    right: calc(50% - 64px);
+  }
+}

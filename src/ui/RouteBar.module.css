@@ -1,0 +1,173 @@
+.bar {
+  z-index: 40;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: calc((100% - var(--dock-w)) / 2);
+  max-width: calc(
+    100% - var(--dock-w) - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)
+  );
+  transition: left 0.52s var(--ease);
+  box-sizing: border-box;
+  border-radius: 32px;
+  align-items: center;
+  padding: 8px 10px;
+  display: flex;
+  position: fixed;
+  transform: translate(-50%);
+}
+
+.list {
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  display: flex;
+  position: relative;
+  overflow-x: auto;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.list:before {
+  content: "";
+  background: var(--ink-faint);
+  pointer-events: none;
+  height: 1px;
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  right: 24px;
+}
+
+.list li {
+  scroll-snap-align: center;
+  position: relative;
+}
+
+.stop {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  width: 48px;
+  height: 48px;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--ease),
+    background-color 0.2s ease,
+    color 0.2s ease;
+  touch-action: manipulation;
+  border: 0;
+  border-radius: 24px;
+  place-items: center;
+  display: grid;
+  position: relative;
+}
+
+@media (hover: hover) {
+  .stop:hover {
+    background: color-mix(in srgb, var(--ink) 16%, transparent);
+    transform: translateY(-3px);
+  }
+}
+
+.stop:active {
+  transform: scale(0.94);
+}
+
+.stop[aria-current] {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 0 6px 16px -6px rgb(var(--sky-indigo-dark-rgb) / 0.7);
+}
+
+.dot {
+  background: 0 0;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+.dot[data-lit] {
+  background: var(--lantern);
+  box-shadow: 0 0 6px var(--lantern);
+}
+
+.reset {
+  border: 1px solid var(--ink-faint);
+  width: 44px;
+  height: 44px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--ease),
+    background-color 0.2s ease;
+  touch-action: manipulation;
+  background: 0 0;
+  border-radius: 22px;
+  flex: none;
+  place-items: center;
+  margin-left: 14px;
+  display: grid;
+  position: relative;
+}
+
+.reset:before {
+  content: "";
+  background: var(--ink-faint);
+  width: 1px;
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -9px;
+}
+
+@media (hover: hover) {
+  .reset:hover {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+    transform: rotate(-30deg);
+  }
+}
+
+.reset:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reset,
+  .reset:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (width<=767px) {
+  .bar {
+    border-radius: 28px;
+    padding: 6px 8px;
+  }
+  .stop {
+    border-radius: 22px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (orientation: landscape) and (height<=499.98px) {
+  .bar {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    border-radius: 26px;
+    padding: 4px 6px;
+  }
+  .stop,
+  .reset {
+    border-radius: 20px;
+    width: 40px;
+    height: 40px;
+  }
+}

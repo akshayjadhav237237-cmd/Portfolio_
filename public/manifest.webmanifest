@@ -1,0 +1,29 @@
+{
+  "name": "Akshay Jadhav",
+  "short_name": "Akshay",
+  "description": "Akshay Jadhav: CSE student at PCU who builds agentic AI, competes at ICPC and leads tech communities in Pune.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#19162D",
+  "theme_color": "#19162D",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
