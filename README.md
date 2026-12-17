@@ -1,4 +1,11 @@
-# Akshay Jadhav: portfolio planet
+# Akshay Jadhav — Portfolio Planet
+
+**Copyright (c) 2026 Akshay Jadhav. All Rights Reserved.**  
+**Author:** Akshay Jadhav (`akshayjadhav237237@gmail.com` · [@akshayjadhav237237-cmd](https://github.com/akshayjadhav237237-cmd))  
+**Live Site:** https://akshay-planet.vercel.app
+
+> **PROPRIETARY NOTICE — NO COPYING OR CLONING:**  
+> This repository is **All Rights Reserved** and is published strictly for read-only portfolio inspection. You may **not** copy, clone for reuse, modify, rebrand, redistribute, or ask AI tools to replicate or adapt this codebase without explicit written permission from **Akshay Jadhav**. See [LICENSE](./LICENSE), [COPYRIGHT.md](./COPYRIGHT.md), and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
 
 A 3D portfolio: a little low-poly planet with a train that stops at each section, built with Vite, React, Three.js (React Three Fiber), GSAP and Zustand.
 

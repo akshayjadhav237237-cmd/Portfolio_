@@ -2,6 +2,8 @@
   "name": "akshay-planet",
   "private": true,
   "version": "1.0.0",
+  "author": "Akshay Jadhav <akshayjadhav237237@gmail.com>",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "vite",
