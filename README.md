@@ -51,12 +51,12 @@
 
 ## About the World
 
-**Portfolio Planet** turns a developer portfolio into a living, explorable 3D miniature globe. A stylized train rides an orbital track wrapped around a procedural low-poly planet—passing through biomes, tunnels, floating lanterns, clouds, and custom architectural landmarks as it carries you from stop to stop.
+I made **Portfolio Planet** a tiny 3D world you can tour by train. Each stop is a different part of my portfolio. On the way you’ll pass through tunnels, clouds and floating lanterns.
 
-- **Orbital Railway & Camera Rig:** Smooth spline-guided train physics with tunnels, chimney puffs, and cinematic camera framing tuned per stop.
-- **Procedural Low-Poly Planet:** Multi-biome terrain, heightfields, rocks, vegetation, swamp, instanced props, and dynamic sky lighting.
-- **Interactive Landmarks & Crystals:** Experience buildings, Project structures, an Observatory with glowing crystals for each skill, Trophy Hall, Gallery House, and Post Office.
-- **Lantern Hill & Postcard Mail:** Visitors can hang floating notes on Lantern Hill or send postcards via the Post Office stop.
+- **Train and camera:** The train follows a curved track and the camera changes angle at each stop. Look out for the little puffs of smoke.
+- **Terrain:** I generate the hills, rocks, plants and swamp in code and use instancing for repeated objects. The sky lighting changes as you explore.
+- **Landmarks:** Visit the Experience and Project buildings, Trophy Hall, Gallery House and Post Office. Each glowing crystal in the Observatory represents one of my skills.
+- **Notes and postcards:** Leave a floating message on Lantern Hill or send me a postcard from the Post Office.
 - **Accessible & Adaptive:** Includes a full **Text Mode** (`#/text`), reduced-motion support, keyboard focus trapping, and adaptive GPU performance scaling.
 
 ---
